@@ -1,5 +1,4 @@
 # 2D stress and strain rosette analysis
-Client-side HTML/CSS/JS. No build step, backend or personal data.
 
 ## Features
 Stress transformation with live Mohr's circle (draggable A′) and rotated element; rectangular and delta rosettes; unit conversion; four preset inputs.
@@ -77,21 +76,3 @@ Inputs: εa = 410, εb = -95, εc = 265 με, E = 70 GPa, ν = 0.33.
 5. E/(1 − ν²) = 78554.5954 MPa
 6. σ1 = 36.0009; σ2 = 4.3971; τmax = 15.8019 MPa
 
-## Run locally
-1. Open the `abdul cat4` folder in VS Code.
-2. Install the **Live Server** extension, right-click `index.html`, choose **Open with Live Server**. (Double-clicking the file will not work: ES modules need a server.)
-3. Test the maths (Node 18+): `node tests/validate.js`
-
-## Deploy to GitHub Pages
-1. Create an empty public repository on GitHub, for example `rosette-lab`.
-2. In the VS Code terminal, inside the folder:
-
-        git init
-        git add .
-        git commit -m "Stress and rosette analyzer"
-        git branch -M main
-        git remote add origin https://github.com/YOUR-USERNAME/rosette-lab.git
-        git push -u origin main
-
-3. On GitHub: **Settings → Pages → Deploy from a branch**, choose `main` and `/ (root)`, then Save.
-4. After a minute or two the site is at `https://YOUR-USERNAME.github.io/rosette-lab/`.
