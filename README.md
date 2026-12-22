@@ -30,7 +30,9 @@ Plane stress (σz = 0), homogeneous isotropic linear elastic material, small str
 Delta gauges lie along the sides of an equilateral triangle: a on the base (0°), b on the left (60°), c on the right (120°).
 
 ## Validation
-Hand calculations round every step to 4 decimal places. The application keeps full precision and displays up to 4 decimal places, so the last digits can differ slightly. All differences are below 0.1 %. Strains are in με and stresses in MPa. To repeat a case, choose its entry in the side menu; `node tests/validate.js` runs all four.
+In the hand calculations, each intermediate result is rounded to 4 decimal places before it's used in the next step. The application carries full precision throughout and rounds only the values it displays, to at most 4 decimal places. As a result, the final digits of the two may not match exactly. This is a rounding effect rather than a difference in method, and every comparison agrees to within 0.1 %.
+
+Strain values are given in microstrain (με, where 1 με = 10⁻⁶), and stresses in megapascals (MPa). To reproduce a case, select its entry in the app's side menu, which fills in the inputs automatically.
 
 ### Case 1: plane stresses
 Inputs: σx = 86, σy = -34, τxy = 47 MPa, θ = 33°.
