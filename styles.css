@@ -1,0 +1,74 @@
+:root{--ink:#14263d;--bg:#fff;--card:#fff;--grid:#dbe4ec;--blue:#1565c0;--red:#c62828;--amber:#a85b00}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select{font:inherit;color:inherit;padding:6px 10px;border:1px solid #8a9bad;border-radius:3px;background:var(--card)}
+button{cursor:pointer;margin:0 6px 6px 0}button[aria-pressed=true]{background:var(--ink);color:#fff}
+button:disabled{opacity:.5}
+section{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:20px;padding:20px 24px}
+section[hidden],[hidden]{display:none}#theory{display:block}
+label{display:block;margin-top:10px}label input,label select{display:block;width:100%}
+input[type=range]{width:100%;padding:0}
+.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;align-content:start}
+figure{margin:0;background:var(--card);border:1px solid var(--grid);padding:8px}
+svg{width:100%;height:auto}#mohr .drag{cursor:grab;touch-action:none}#mohr{touch-action:none}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--grid)}th{font-weight:500}
+.scroll,pre{overflow-x:auto}.error{color:var(--red)}.note{font-size:.85rem}
+svg text{font-size:13px;fill:var(--ink);text-anchor:middle}svg .tick{font-size:10px;fill:#66788a}svg .start{text-anchor:start}
+svg .halo{paint-order:stroke;stroke:#fff;stroke-width:3px}
+line,path{stroke-width:2;fill:none}marker path{stroke:none}
+.grid{stroke:var(--grid);stroke-width:1}.axis{stroke:#66788a;stroke-width:1.2}
+.circle{fill:none;stroke:var(--ink);stroke-width:2}
+.ref{stroke:#66788a;stroke-dasharray:6 4}.rot{stroke:var(--amber)}
+.refdot{fill:#66788a}.rotdot{fill:var(--amber)}
+.tension{stroke:var(--blue);stroke-width:3}.comp{stroke:var(--red);stroke-width:3}.shear{stroke:var(--amber);stroke-width:3}
+.block{fill:#dce8f5;stroke:var(--ink);stroke-width:2}.gauge{fill:#f2c14e;stroke:var(--ink)}
+@media(max-width:800px){section{grid-template-columns:1fr}.views{grid-template-columns:1fr}}
+
+.panel,#theory>div,#rOut{background:#fff;padding:14px;border:1px solid var(--grid);border-radius:4px}
+.eq{font-size:1.1rem;overflow-x:auto}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px}
+.frac>span{padding:0 6px}.frac>span+span{border-top:1.5px solid currentColor}
+sub{line-height:0}
+marker path{fill:context-stroke;stroke:none}
+
+/* Green title bar, menus on the right */
+.title{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:12px 24px;background:#1b6b3a;color:#fff;text-align:left}
+.title h1{margin:0;font-size:clamp(1.15rem,2.2vw,1.6rem)}.title p{margin:2px 0 0;font-size:.9rem}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.menu{position:relative}
+nav button{margin:0;font-weight:600;background:transparent;color:#fff;border-color:#ffffff80}
+nav button::after{content:" ▾"}
+nav .menu>button[aria-pressed=true],nav .menu.open>button{background:#fff;color:#1b6b3a}
+.presets{display:none;position:absolute;top:100%;right:0;min-width:260px;max-height:65vh;overflow-y:auto;padding:4px 0;background:#fff;border:1px solid var(--grid);box-shadow:0 8px 20px #0003}
+.menu.open .presets{display:block}
+.presets button,.presets button::after{display:block;width:100%;margin:0;border:0;border-radius:0;text-align:left;font-weight:500;color:var(--ink);padding:9px 14px}
+.presets button::after{content:none}
+.presets button.sub{padding-left:28px}
+.presets button:hover,.presets button:focus-visible,.presets button[aria-pressed=true]{background:#e6f2ea;color:#1b6b3a}
+[data-title],figcaption,h2,h3{scroll-margin-top:calc(var(--bar,100px) + 10px)}
+#theory{padding-bottom:60vh}
+.panel label,.panel input,.panel select{max-width:200px}
+input[type=range]{accent-color:#1b6b3a}
+/* Inputs across the top (two rows at most), results left, diagrams right */
+section{grid-template-columns:270px minmax(0,1fr);align-items:start}
+.panel{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 16px;align-items:start}
+#strain .panel{grid-template-columns:repeat(4,minmax(0,1fr))}
+.panel label{margin:0}.panel label,.panel input,.panel select{max-width:none}
+.panel p{margin:4px 0 0}.panel .error{grid-column:1/-1;margin:0}.error:empty{display:none}
+#sOut,#rOut{grid-column:1;background:#fff;border:1px solid var(--grid)}
+.views{grid-column:2}
+@media(max-width:800px){.title{position:static}nav{position:relative;margin:0}.menu{position:static}.presets{left:0;right:0;min-width:0}}
+/* Rosette drawings */
+#rose{max-width:520px;display:block;margin:auto}
+#rose .ray{stroke:#5b84ad;stroke-width:1.2;fill:none}
+#rose .gauge{fill:#fff;stroke:#111;stroke-width:1.2}
+#rose .foil{stroke:#e02020;stroke-width:1;fill:none}
+#rose text{fill:#111;font-size:15px}
+[hidden]{display:none!important}
+@media(max-width:800px){section{grid-template-columns:1fr}.panel,#strain .panel{grid-template-columns:repeat(2,minmax(0,1fr))}#sOut,#rOut,.views{grid-column:1}}
+/* Results and diagrams scroll; the input panel stays under the top bar */
+section,#stress,#strain{display:block}
+.work{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;margin-top:20px;align-items:start}
+@media(min-width:801px){.panel{position:sticky;top:var(--bar,100px);z-index:10;box-shadow:0 0 0 20px #fff;border-bottom:2px solid #1b6b3a}}
+@media(max-width:800px){.work{grid-template-columns:1fr}}

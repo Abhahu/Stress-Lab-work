@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STRESS AND STRAIN ROSETTE ANALYSIS</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></svg>
+<header class="title" id="bar">
+<div>
+<h1>STRESS AND STRAIN ROSETTE ANALYSIS</h1>
+<p>Experimental Stress Analysis</p>
+<p id="crumb" aria-live="polite"></p>
+</div>
+<nav>
+<div class="menu"><button data-tab="stress" aria-haspopup="true" aria-expanded="false">2D stress analysis</button><div class="presets" id="stressPresets" data-for="stress"></div></div>
+<div class="menu"><button data-tab="strain" aria-haspopup="true" aria-expanded="false">Strain rosette analysis</button><div class="presets" id="strainPresets" data-for="strain"></div></div>
+</nav>
+</header>
+<main>
+<section id="stress">
+<div class="panel" data-title="Inputs">
+<label>Stress unit<select id="unit" aria-label="Stress unit"><option>MPa</option><option>kPa</option><option>Pa</option><option>psi</option></select></label>
+<div><label>σx<input type="number" step="any" id="sx" value="86"></label><input type="range" id="sxR" aria-label="σx slider" ></div>
+<div><label>σy<input type="number" step="any" id="sy" value="-34"></label><input type="range" id="syR" aria-label="σy slider" ></div>
+<div><label>τxy<input type="number" step="any" id="txy" value="47"></label><input type="range" id="txyR" aria-label="τxy slider" ></div>
+<div><label>θ (degrees, CCW from +x)<input type="number" step="any" id="theta" value="33"></label><input type="range" id="thetaR" aria-label="θ (degrees, CCW from +x) slider" min="-180" max="180" step="0.5"></div>
+<p id="sErr" class="error" role="alert"></p>
+<p id="hydro" class="error" hidden>R = 0: the circle is a single point. Every plane is principal, so θp and θs are indeterminate.</p>
+</div>
+<div class="work">
+<table id="sOut" data-title="Results"></table>
+<div class="views">
+<figure><figcaption data-title="Mohr’s circle">Mohr’s circle (drag A′ to change θ)</figcaption><svg id="mohr" viewBox="0 0 500 465"></svg><p class="note">Tension +, compression −. +τxy acts on the +x face toward +y. τ is plotted positive downward. Angles are CCW from +x.</p></figure>
+<figure><figcaption>Rotated stress element</figcaption><svg id="element" viewBox="0 0 460 475"></svg></figure>
+</div>
+</div>
+</section>
+<section id="strain">
+<div class="panel" data-title="Inputs">
+<label>Rosette type<select id="type"><option value="rect">Rectangular 0°/45°/90°</option><option value="delta">Delta 0°/60°/120°</option></select></label>
+<label>εa (με)<input type="number" step="any" id="ea" value="620"></label><label>εb (με)<input type="number" step="any" id="eb" value="180"></label><label>εc (με)<input type="number" step="any" id="ec" value="-240"></label>
+<label>Young’s modulus E<input type="number" step="any" id="E" value="200"></label>
+<label>Unit of E<select id="eUnit"><option>GPa</option><option>MPa</option></select></label>
+<label>Poisson’s ratio ν<input type="number" step="any" id="nu" value="0.3"></label>
+<p id="rErr" class="error" role="alert"></p>
+<div><button id="send">Send to 2D stress analyzer</button>
+<p class="note">Stresses use the unit chosen on the stress tab.</p></div>
+</div>
+<div class="work">
+<table id="rOut" data-title="Results"></table>
+<div class="views">
+<figure><figcaption>Gauge layout</figcaption><svg id="rose" viewBox="0 0 400 310"></svg></figure>
+</div>
+</div>
+</section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
